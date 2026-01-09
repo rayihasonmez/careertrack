@@ -39,6 +39,7 @@ function App() {
 
     setPosition("");
     fetchApplications(user.id);
+    setActivePage("applications");
   };
 
   const deleteApplication = async (id) => {
@@ -53,102 +54,196 @@ function App() {
 
   if (!user) {
     return (
-      <div className="app-container">
-        <div className="card" style={{ textAlign: "center" }}>
-          <h2>You are logged out</h2>
-          <p style={{ color: "var(--text-light)" }}>Please refresh the page to login again.</p>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100vh" }}>
+        <div className="card" style={{ width: "100%", maxWidth: "400px", textAlign: "center" }}>
+          <h2>Session Ended</h2>
+          <p style={{ color: "var(--text-light)", marginBottom: "24px" }}>Please refresh the page to sign in again.</p>
+          <button className="btn btn-primary" onClick={() => window.location.reload()}>Refresh Page</button>
         </div>
       </div>
     );
   }
 
+  const navItems = [
+    { id: "dashboard", label: "Dashboard", icon: "📊" },
+    { id: "applications", label: "Applications", icon: "📝" },
+    { id: "add", label: "Add New", icon: "➕" },
+    { id: "detail", label: "Details", icon: "🔍" },
+    { id: "companies", label: "Companies", icon: "🏢" },
+    { id: "status", label: "Status", icon: "⏳" },
+    { id: "notes", label: "Notes", icon: "📓" },
+    { id: "calendar", label: "Calendar", icon: "📅" },
+    { id: "profile", label: "Profile", icon: "👤" },
+    { id: "settings", label: "Settings", icon: "⚙️" },
+  ];
+
+  const getStatusBadgeClass = (status) => {
+    switch (status.toLowerCase()) {
+      case "applied": return "badge-applied";
+      case "interview": return "badge-interview";
+      case "accepted": return "badge-accepted";
+      case "rejected": return "badge-rejected";
+      default: return "";
+    }
+  };
+
   return (
-    <div className="app-container">
-      {/* MENU */}
-      <div className="nav-bar">
-        {[
-          ["dashboard", "Dashboard"],
-          ["applications", "Applications"],
-          ["add", "Add"],
-          ["detail", "Detail"],
-          ["companies", "Companies"],
-          ["status", "Status"],
-          ["notes", "Notes"],
-          ["calendar", "Calendar"],
-          ["profile", "Profile"],
-          ["settings", "Settings"],
-        ].map(([id, label]) => (
-          <button
-            key={id}
-            className={`nav-btn ${activePage === id ? "active" : ""}`}
-            onClick={() => setActivePage(id)}
-          >
-            {label}
-          </button>
-        ))}
-        <button onClick={logout} className="nav-btn logout-btn">
-          Logout
-        </button>
-      </div>
-
-      {/* SCREENS */}
-      <div className="card">
-        {activePage === "dashboard" && (
-          <div>
-            <h2>Dashboard</h2>
-            <p style={{ color: "var(--text-light)" }}>Welcome back! You have {applications.length} active applications.</p>
-          </div>
-        )}
-
-        {activePage === "applications" && (
-          <div>
-            <h2>Applications</h2>
-            <ul className="app-list">
-              {applications.length === 0 && <p style={{ color: "var(--text-light)" }}>No applications yet.</p>}
-              {applications.map((app) => (
-                <li key={app.id} className="app-item">
-                  <div>
-                    <div style={{ fontWeight: 600 }}>{app.position}</div>
-                    <span className="status-badge">{app.status}</span>
-                  </div>
-                  <button className="btn-danger" onClick={() => deleteApplication(app.id)}>
-                    Delete
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {activePage === "add" && (
-          <div className="form-group">
-            <h2>Add New Application</h2>
-            <input
-              className="input-field"
-              placeholder="Job Position (e.g. Frontend Engineer)"
-              value={position}
-              onChange={(e) => setPosition(e.target.value)}
-            />
-            <select className="input-field" value={status} onChange={(e) => setStatus(e.target.value)}>
-              <option>Applied</option>
-              <option>Interview</option>
-              <option>Rejected</option>
-              <option>Accepted</option>
-            </select>
-            <button className="btn-primary" style={{ width: "100%" }} onClick={addApplication}>
-              Add Application
+    <div className="app-layout">
+      {/* SIDEBAR */}
+      <aside className="sidebar">
+        <div className="sidebar-brand">
+          <div className="avatar" style={{ background: "white", color: "var(--primary)" }}>🚀</div>
+          <span>TrackIt</span>
+        </div>
+        
+        <nav className="sidebar-nav">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              className={`nav-item ${activePage === item.id ? "active" : ""}`}
+              onClick={() => setActivePage(item.id)}
+            >
+              <span>{item.icon}</span>
+              {item.label}
             </button>
-          </div>
-        )}
+          ))}
+        </nav>
 
-        {activePage === "detail" && <h2>Application Detail</h2>}
-        {activePage === "companies" && <h2>Companies</h2>}
-        {activePage === "status" && <h2>Status Tracking</h2>}
-        {activePage === "notes" && <h2>Notes</h2>}
-        {activePage === "calendar" && <h2>Calendar</h2>}
-        {activePage === "profile" && <h2>Profile</h2>}
-        {activePage === "settings" && <h2>Settings</h2>}
-      </div>
+        <div className="sidebar-footer">
+          <button className="nav-item" onClick={logout} style={{ color: "var(--danger)" }}>
+            <span>🚪</span> Logout
+          </button>
+        </div>
+      </aside>
+
+      {/* MAIN CONTENT */}
+      <main className="main-content">
+        <header className="header">
+          <div className="user-profile">
+            <div style={{ textAlign: "right" }}>
+              <div style={{ fontSize: "0.875rem", fontWeight: "600" }}>{user.email.split("@")[0]}</div>
+              <div style={{ fontSize: "0.75rem", color: "var(--text-light)" }}>Candidate</div>
+            </div>
+            <div className="avatar">{user.email[0].toUpperCase()}</div>
+          </div>
+        </header>
+
+        <div className="content-area">
+          {activePage === "dashboard" && (
+            <div>
+              <h2>Overview</h2>
+              <div className="stats-grid">
+                <div className="stat-card">
+                  <div className="stat-label">Total Applications</div>
+                  <div className="stat-value">{applications.length}</div>
+                </div>
+                <div className="stat-card">
+                  <div className="stat-label">Interviews</div>
+                  <div className="stat-value">{applications.filter(a => a.status === "Interview").length}</div>
+                </div>
+                <div className="stat-card">
+                  <div className="stat-label">Offers</div>
+                  <div className="stat-value">{applications.filter(a => a.status === "Accepted").length}</div>
+                </div>
+              </div>
+
+              <div className="card">
+                <div className="card-header">
+                  <h3 className="card-title">Recent Activity</h3>
+                </div>
+                <p style={{ color: "var(--text-light)" }}>Keep going! Consistency is key to landing your dream internship.</p>
+              </div>
+            </div>
+          )}
+
+          {activePage === "applications" && (
+            <div>
+              <div className="card-header">
+                <h2>My Applications</h2>
+                <button className="btn btn-primary" onClick={() => setActivePage("add")}>+ New Entry</button>
+              </div>
+              <div className="card" style={{ padding: 0, overflow: "hidden" }}>
+                <div className="table-container">
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>Position</th>
+                        <th>Status</th>
+                        <th style={{ textAlign: "right" }}>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {applications.length === 0 && (
+                        <tr>
+                          <td colSpan="3" style={{ textAlign: "center", padding: "40px", color: "var(--text-light)" }}>
+                            No applications tracked yet.
+                          </td>
+                        </tr>
+                      )}
+                      {applications.map((app) => (
+                        <tr key={app.id}>
+                          <td style={{ fontWeight: "500" }}>{app.position}</td>
+                          <td>
+                            <span className={`badge ${getStatusBadgeClass(app.status)}`}>
+                              {app.status}
+                            </span>
+                          </td>
+                          <td style={{ textAlign: "right" }}>
+                            <button className="btn btn-outline-danger" onClick={() => deleteApplication(app.id)}>
+                              Remove
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activePage === "add" && (
+            <div style={{ maxWidth: "500px" }}>
+              <h2>Track New Opportunity</h2>
+              <div className="card">
+                <div style={{ marginBottom: "20px" }}>
+                  <label className="form-label">Position Title</label>
+                  <input
+                    className="input"
+                    placeholder="e.g. Software Engineer Intern"
+                    value={position}
+                    onChange={(e) => setPosition(e.target.value)}
+                  />
+                </div>
+                <div style={{ marginBottom: "24px" }}>
+                  <label className="form-label">Current Status</label>
+                  <select className="input" value={status} onChange={(e) => setStatus(e.target.value)}>
+                    <option>Applied</option>
+                    <option>Interview</option>
+                    <option>Rejected</option>
+                    <option>Accepted</option>
+                  </select>
+                </div>
+                <button className="btn btn-primary" style={{ width: "100%" }} onClick={addApplication}>
+                  Save Application
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Placeholder Screens - UI improvements for them */}
+          {["detail", "companies", "status", "notes", "calendar", "profile", "settings"].includes(activePage) && (
+            <div>
+              <h2>{navItems.find(i => i.id === activePage).label}</h2>
+              <div className="card" style={{ padding: "40px", textAlign: "center" }}>
+                <div style={{ fontSize: "3rem", marginBottom: "16px" }}>🚧</div>
+                <h3 className="card-title">Coming Soon</h3>
+                <p style={{ color: "var(--text-light)" }}>We're working on making the {activePage} view incredible.</p>
+              </div>
+            </div>
+          )}
+        </div>
+      </main>
     </div>
   );
 }

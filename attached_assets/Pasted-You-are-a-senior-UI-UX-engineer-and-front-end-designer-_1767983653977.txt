@@ -1,0 +1,61 @@
+You are a senior UI/UX engineer and front-end designer.
+
+IMPORTANT RULES (DO NOT BREAK):
+- DO NOT change any business logic
+- DO NOT change Supabase logic, queries, auth, or state management
+- DO NOT rename variables or functions
+- DO NOT remove any existing functionality
+- DO NOT add new backend logic
+- DO NOT break authentication, CRUD, or navigation
+- ONLY improve UI, layout, styling, spacing, and visual hierarchy
+
+PROJECT CONTEXT:
+This is a React + Vite + Supabase "Internship / Job Application Tracker".
+It already has:
+- Authentication (login/logout)
+- Dashboard
+- Application list (CRUD)
+- Multiple pages controlled by activePage state
+- Supabase integration working correctly
+
+YOUR TASK:
+Transform this project into a **modern, professional, LinkedIn-worthy UI**.
+
+DESIGN GOALS:
+- Clean, minimal, modern SaaS dashboard style
+- Looks like a real startup product
+- Soft shadows, rounded cards, good spacing
+- Sidebar navigation instead of plain buttons
+- Top header with user info
+- Consistent typography and color system
+- Subtle hover effects and transitions
+- Responsive layout (desktop-first is OK)
+
+SPECIFIC UI IMPROVEMENTS:
+- Replace top button menu with a left sidebar (icons + labels)
+- Dashboard: use statistic cards, grid layout
+- Application list: card or table layout with badges for status
+- Status colors:
+  - Applied: gray / blue
+  - Interview: orange
+  - Accepted: green
+  - Rejected: red
+- Buttons: rounded, primary/secondary styles
+- Inputs: modern form styling
+- Background: light gray (#f9fafb or similar)
+- Main content: white cards
+
+TECHNICAL CONSTRAINTS:
+- Use plain CSS or inline styles (no new UI libraries)
+- You MAY create new CSS classes or a simple styles object
+- You MAY split JSX into visual sections
+- You MAY add icons using simple emojis or Unicode if needed
+- Keep everything in the same files if possible
+
+OUTPUT EXPECTATION:
+- The app should look polished enough to be:
+  “Recorded as a demo video and shared on LinkedIn”
+- Functionality must remain EXACTLY the same
+- If something is unclear, DO NOT GUESS — keep existing logic untouched
+
+Focus 100% on visual excellence and user experience.
