@@ -8,14 +8,25 @@ function App() {
   const [position, setPosition] = useState("");
   const [status, setStatus] = useState("Applied");
   const [applications, setApplications] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => {
-      setUser(data.user);
-      if (data.user) {
-        fetchApplications(data.user.id);
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setUser(session?.user ?? null);
+      if (session?.user) {
+        fetchApplications(session.user.id);
+      }
+      setLoading(false);
+    });
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+      if (session?.user) {
+        fetchApplications(session.user.id);
       }
     });
+
+    return () => subscription.unsubscribe();
   }, []);
 
   const fetchApplications = async (userId) => {
@@ -52,13 +63,22 @@ function App() {
     setUser(null);
   };
 
+  if (loading) {
+    return (
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100vh", backgroundColor: "var(--bg)" }}>
+        <div style={{ color: "var(--primary)", fontWeight: "600" }}>Loading...</div>
+      </div>
+    );
+  }
+
   if (!user) {
     return (
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100vh" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100vh", backgroundColor: "var(--bg)" }}>
         <div className="card" style={{ width: "100%", maxWidth: "400px", textAlign: "center" }}>
-          <h2>Session Ended</h2>
-          <p style={{ color: "var(--text-light)", marginBottom: "24px" }}>Please refresh the page to sign in again.</p>
-          <button className="btn btn-primary" onClick={() => window.location.reload()}>Refresh Page</button>
+          <div style={{ fontSize: "3rem", marginBottom: "16px" }}>👋</div>
+          <h2>Welcome to TrackIt</h2>
+          <p style={{ color: "var(--text-light)", marginBottom: "24px" }}>Please sign in to your account to continue tracking your applications.</p>
+          <button className="btn btn-primary" style={{ width: "100%" }} onClick={() => window.location.reload()}>Refresh to Sign In</button>
         </div>
       </div>
     );
