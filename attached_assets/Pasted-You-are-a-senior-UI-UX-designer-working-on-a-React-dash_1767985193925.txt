@@ -1,0 +1,63 @@
+You are a senior UI/UX designer working on a React dashboard project.
+
+⚠️ ABSOLUTE RULES — DO NOT VIOLATE:
+- DO NOT change ANY JavaScript logic
+- DO NOT modify Supabase usage, auth, queries, or state
+- DO NOT rename or remove variables, functions, or hooks
+- DO NOT add new React state, hooks, or effects
+- DO NOT change conditional rendering logic (if (!user), loading, activePage, etc.)
+- DO NOT break navigation, CRUD, or authentication
+- DO NOT introduce new backend or API logic
+
+YOU ARE ONLY ALLOWED TO:
+- Modify CSS (colors, spacing, shadows, borders)
+- Adjust classNames or style values
+- Add static / fake / demo content inside existing JSX blocks
+- Replace placeholder text with realistic demo content
+- Improve layout visually without changing structure
+
+DESIGN GOAL:
+Transform the UI into a **modern, elegant pink-themed SaaS dashboard** that looks:
+- Professional
+- Polished
+- Shareable on LinkedIn
+- Friendly but not childish
+
+COLOR THEME (IMPORTANT):
+- Primary color: soft pink / rose (#ec4899, #f472b6, #f9a8d4)
+- Background: very light pink / off-white (#fdf2f8, #fff5f7)
+- Text: dark gray (#374151)
+- Accent: muted purple / rose-gold
+- Status badges:
+  - Applied: soft gray / rose
+  - Interview: peach / orange-pink
+  - Accepted: soft green (keep green for clarity)
+  - Rejected: muted red / rose
+
+CONTENT TASK (NO LOGIC CHANGES):
+Fill the following pages with **realistic static demo content**:
+- Details (example application info)
+- Companies (fake but realistic companies, roles, locations)
+- Status (application pipeline explanation)
+- Notes (interview notes, reminders, feedback)
+- Calendar (upcoming interviews, deadlines)
+- Profile (student info, career goals)
+- Settings (preferences shown as disabled or informational)
+
+CONTENT RULES:
+- Use realistic internship / early-career scenarios
+- Avoid lorem ipsum
+- Keep content believable and concise
+- No forms, no state, no interactivity required
+
+TECHNICAL CONSTRAINTS:
+- Keep everything in existing files
+- Use existing class names where possible
+- You may update CSS variables or styles to apply the pink theme
+- Do NOT add new libraries or dependencies
+
+FINAL CHECK:
+If a change risks breaking functionality, DO NOT apply it.
+Visual polish and demo realism are the ONLY goals.
+
+Proceed conservatively and professionally.
