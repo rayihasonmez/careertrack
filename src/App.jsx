@@ -2,6 +2,33 @@ import { useState, useEffect } from "react";
 import { supabase } from "./supabaseClient";
 import "./App.css";
 
+// Realistic Mock Data (Presentational Only)
+const MOCK_COMPANIES = [
+  { id: 1, name: "RoseTech Solutions", industry: "SaaS", status: "Active Hiring", location: "Remote" },
+  { id: 2, name: "Petal AI", industry: "Artificial Intelligence", status: "Dream Company", location: "San Francisco" },
+  { id: 3, name: "Bloom Ventures", industry: "Venture Capital", status: "Networking", location: "New York" },
+  { id: 4, name: "PinkPixel Studios", industry: "Design Agency", status: "Applied", location: "London" },
+];
+
+const MOCK_NOTES = [
+  { id: 1, title: "Interview Prep: RoseTech", content: "Focus on React performance, hooks, and clean code principles. Mention current tracker project." },
+  { id: 2, title: "Networking Tip", content: "Reach out to the lead designer at Petal AI on LinkedIn. Ask about their component library." },
+  { id: 3, title: "Portfolio Update", content: "Add the new Job Tracker project to the front page. Highlight the pink SaaS theme." },
+];
+
+const MOCK_SCHEDULE = [
+  { id: 1, date: "Jan 12", event: "RoseTech 1st Round", time: "10:30 AM", type: "Technical" },
+  { id: 2, date: "Jan 15", event: "Petal AI Coffee Chat", time: "2:00 PM", type: "Networking" },
+  { id: 3, date: "Jan 18", event: "Bloom Ventures Panel", time: "11:00 AM", type: "Behavioral" },
+];
+
+const MOCK_PIPELINE = [
+  { stage: "Applied", count: 24, description: "Initial applications sent out" },
+  { stage: "First Interview", count: 8, description: "Recruiter and technical screens" },
+  { stage: "Final Round", count: 3, description: "On-site or panel interviews" },
+  { stage: "Offers", count: 1, description: "Successful placements" },
+];
+
 function App() {
   const [user, setUser] = useState(null);
   const [activePage, setActivePage] = useState("dashboard");
@@ -274,7 +301,6 @@ function App() {
             </div>
           )}
 
-          {/* Realistic Demo Content for Placeholder Screens */}
           {activePage === "detail" && (
             <div style={{ maxWidth: "800px" }}>
               <div className="card-header">
@@ -310,15 +336,11 @@ function App() {
             <div>
               <h2>Dream Company Watchlist</h2>
               <div className="stats-grid">
-                {[
-                  { name: "RoseGold Tech", industry: "FinTech", status: "Hiring", icon: "✨" },
-                  { name: "Bloom AI", industry: "Artificial Intelligence", status: "Watching", icon: "🌸" },
-                  { name: "Petal Soft", industry: "Cloud Computing", status: "Applied", icon: "💎" },
-                ].map((co, idx) => (
-                  <div key={idx} className="stat-card" style={{ textAlign: "center" }}>
-                    <div style={{ fontSize: "2.5rem", marginBottom: "12px" }}>{co.icon}</div>
+                {MOCK_COMPANIES.map((co) => (
+                  <div key={co.id} className="stat-card" style={{ textAlign: "center" }}>
+                    <div style={{ fontSize: "2.5rem", marginBottom: "12px" }}>🏢</div>
                     <h3 style={{ margin: "0 0 4px 0", fontSize: "1.1rem" }}>{co.name}</h3>
-                    <div style={{ color: "var(--text-light)", fontSize: "0.8rem", marginBottom: "16px" }}>{co.industry}</div>
+                    <div style={{ color: "var(--text-light)", fontSize: "0.8rem", marginBottom: "16px" }}>{co.industry} • {co.location}</div>
                     <span className={`badge ${co.status === "Applied" ? "badge-accepted" : "badge-applied"}`}>{co.status}</span>
                   </div>
                 ))}
@@ -330,20 +352,15 @@ function App() {
             <div style={{ maxWidth: "700px" }}>
               <h2>Your Career Pipeline</h2>
               <div className="card">
-                {[
-                  { stage: "Initial Outreach", count: 42, color: "#f9a8d4" },
-                  { stage: "Recruiter Screen", count: 12, color: "#f472b6" },
-                  { stage: "Technical Interview", count: 5, color: "#db2777" },
-                  { stage: "Final Round", count: 2, color: "#9d174d" },
-                  { stage: "Offer Extended", count: 1, color: "#831843" },
-                ].map((s, idx) => (
+                {MOCK_PIPELINE.map((s, idx) => (
                   <div key={idx} style={{ marginBottom: "20px" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "8px", fontWeight: "600" }}>
                       <span>{s.stage}</span>
-                      <span>{s.count} candidates</span>
+                      <span style={{ color: "var(--primary)" }}>{s.count} candidates</span>
                     </div>
+                    <p style={{ fontSize: "0.8rem", color: "var(--text-light)", margin: "0 0 8px 0" }}>{s.description}</p>
                     <div style={{ width: "100%", height: "12px", background: "#f3f4f6", borderRadius: "6px", overflow: "hidden" }}>
-                      <div style={{ width: `${(s.count / 42) * 100}%`, height: "100%", background: s.color }}></div>
+                      <div style={{ width: `${(s.count / 24) * 100}%`, height: "100%", background: "var(--primary)" }}></div>
                     </div>
                   </div>
                 ))}
@@ -353,22 +370,12 @@ function App() {
 
           {activePage === "notes" && (
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "24px" }}>
-              <div className="card">
-                <h3 className="card-title" style={{ marginBottom: "16px" }}>Interview Prep: Bloom AI</h3>
-                <ul style={{ padding: "0 0 0 20px", color: "var(--text-light)", fontSize: "0.9rem", lineHeight: "1.8" }}>
-                  <li>Mention my experience with React 18 Concurrent mode</li>
-                  <li>Prepare the "Star" response for the conflict resolution question</li>
-                  <li>Ask about their long-term vision for Generative UI</li>
-                  <li>Verify if the role is hybrid or 100% remote</li>
-                </ul>
-              </div>
-              <div className="card">
-                <h3 className="card-title" style={{ marginBottom: "16px" }}>Post-Interview Reflection</h3>
-                <p style={{ color: "var(--text-light)", fontSize: "0.9rem", fontStyle: "italic", lineHeight: "1.6" }}>
-                  "The technical round at RoseGold was tougher than expected. I need to brush up on my system design 
-                  patterns, specifically around real-time data streaming and WebSockets. The team seemed great though!"
-                </p>
-              </div>
+              {MOCK_NOTES.map((note) => (
+                <div key={note.id} className="card">
+                  <h3 className="card-title" style={{ marginBottom: "16px", color: "var(--primary)" }}>{note.title}</h3>
+                  <p style={{ color: "var(--text-light)", fontSize: "0.9rem", lineHeight: "1.6" }}>{note.content}</p>
+                </div>
+              ))}
             </div>
           )}
 
@@ -379,15 +386,12 @@ function App() {
                 <div style={{ fontWeight: "700", color: "var(--primary)" }}>January 2026</div>
               </div>
               <div className="stats-grid">
-                {[
-                  { date: "JAN 12", event: "Technical Screen", company: "Bloom AI", time: "10:30 AM" },
-                  { date: "JAN 15", event: "Coffee Chat", company: "Petal Soft", time: "2:00 PM" },
-                  { date: "JAN 21", event: "Final Panel", company: "RoseGold", time: "1:00 PM" },
-                ].map((ev, idx) => (
-                  <div key={idx} className="card" style={{ padding: "20px", marginBottom: 0, textAlign: "center", borderTop: "4px solid var(--primary)" }}>
+                {MOCK_SCHEDULE.map((ev) => (
+                  <div key={ev.id} className="card" style={{ padding: "20px", marginBottom: 0, textAlign: "center", borderTop: "4px solid var(--primary)" }}>
                     <div style={{ fontWeight: "800", color: "var(--primary)", fontSize: "1.1rem" }}>{ev.date}</div>
                     <div style={{ fontWeight: "700", margin: "8px 0" }}>{ev.event}</div>
                     <div style={{ color: "var(--text-light)", fontSize: "0.85rem" }}>{ev.company} • {ev.time}</div>
+                    <div style={{ marginTop: "8px" }}><span className="badge badge-applied">{ev.type}</span></div>
                   </div>
                 ))}
               </div>
@@ -405,10 +409,11 @@ function App() {
                 <p style={{ color: "var(--text-light)", margin: "0 0 24px 0" }}>Aspiring UI/UX Engineer | React Enthusiast</p>
                 
                 <div style={{ textAlign: "left", borderTop: "1px solid var(--border)", paddingTop: "24px" }}>
-                  <h4 style={{ color: "var(--primary)", marginBottom: "12px" }}>Career Goals</h4>
+                  <h4 style={{ color: "var(--primary)", marginBottom: "12px" }}>Career Summary</h4>
                   <p style={{ fontSize: "0.9rem", lineHeight: "1.6", color: "var(--text-light)" }}>
-                    I am focused on building beautiful, accessible user interfaces that make a difference. 
-                    Currently seeking an internship or junior role where I can contribute to a design-driven tech team.
+                    Highly motivated student with a passion for designing beautiful, user-centric interfaces. 
+                    Expertise in React, CSS architecture, and SaaS product design. 
+                    Currently tracking {applications.length} opportunities with a goal to secure a summer internship.
                   </p>
                 </div>
               </div>
@@ -419,25 +424,24 @@ function App() {
             <div style={{ maxWidth: "600px" }}>
               <h2>Platform Settings</h2>
               <div className="card">
-                <div style={{ opacity: 0.6, pointerEvents: "none" }}>
+                <div style={{ opacity: 0.6 }}>
                   <div style={{ marginBottom: "24px" }}>
                     <label className="form-label">Email Notifications</label>
                     <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                       <div style={{ width: "40px", height: "20px", background: "var(--primary)", borderRadius: "10px" }}></div>
-                      <span style={{ fontSize: "0.9rem" }}>Daily summary enabled</span>
+                      <span style={{ fontSize: "0.9rem" }}>Daily digest enabled</span>
                     </div>
                   </div>
                   <div style={{ marginBottom: "24px" }}>
-                    <label className="form-label">Privacy Mode</label>
+                    <label className="form-label">Theme Preference</label>
                     <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                      <div style={{ width: "40px", height: "20px", background: "#d1d5db", borderRadius: "10px" }}></div>
-                      <span style={{ fontSize: "0.9rem" }}>Profile visibility: Private</span>
+                      <span style={{ fontSize: "0.9rem" }}>Pink SaaS (Default)</span>
                     </div>
                   </div>
                 </div>
                 <div style={{ background: "var(--primary-light)", padding: "16px", borderRadius: "12px", border: "1px dashed var(--primary)" }}>
                   <p style={{ margin: 0, fontSize: "0.85rem", color: "var(--primary)", fontWeight: "600", textAlign: "center" }}>
-                    Settings are currently read-only in this demo environment.
+                    These preferences are hardcoded for this demo version.
                   </p>
                 </div>
               </div>
